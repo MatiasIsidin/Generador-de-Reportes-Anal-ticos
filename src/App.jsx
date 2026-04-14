@@ -96,10 +96,6 @@ function App() {
           Poly
         </div>
         <div className="poly-nav-links">
-          <a href="#producto">Producto</a>
-          <a href="#acerca">Acerca de</a>
-          <a href="#socios">Socios</a>
-          <button className="poly-demo-btn">Demo</button>
         </div>
       </nav>
 
@@ -108,15 +104,6 @@ function App() {
           <div className="poly-hero">
             <div className="poly-hero-text">
               <h1>Datos en vivo,<br/>fiables y rápidos</h1>
-            </div>
-            <div className="poly-hero-subtext">
-              <p>Párrafo. Haz clic para agregar tu propio texto y editarlo. Haz que los usuarios te conozcan.</p>
-              <button 
-                className="poly-start-btn" 
-                onClick={() => setState(prev => ({ ...prev, phase: 'upload' }))}
-              >
-                Empezar
-              </button>
             </div>
           </div>
           <div className="poly-dashboard-mock">
@@ -149,6 +136,14 @@ function App() {
                 </div>
               </div>
             </div>
+          </div>
+          <div className="poly-landing-action" style={{ textAlign: 'center', marginBottom: '4rem', zIndex: 1, position: 'relative' }}>
+            <button 
+              className="poly-main-btn" 
+              onClick={() => setState(prev => ({ ...prev, phase: 'upload' }))}
+            >
+              Comenzar Análisis
+            </button>
           </div>
         </main>
       )}
@@ -194,7 +189,7 @@ function App() {
                   <Charts charts={state.report.charts} />
                 </div>
 
-                <ExportButton reportRef={reportRef} />
+                <ExportButton reportRef={reportRef} fileName={state.report.metadata.fileName} />
               </>
             )}
 

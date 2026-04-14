@@ -2,9 +2,21 @@ import { useState } from 'react';
 import html2canvas from 'html2canvas';
 import jsPDF from 'jspdf';
 
-export default function ExportButton({ reportRef }) {
+export default function ExportButton({ reportRef, fileName }) {
   const [exporting, setExporting] = useState(false);
   const [exportType, setExportType] = useState(null);
+
+  const cleanFileName = fileName ? fileName.replace(/\.[^/.]+$/, "") : 'Reporte';
+  const timestamp = new Date().toISOString().split('T')[0];
+
+  const prepareForExport = () => {
+    document.body.setAttribute('data-exporting', 'true');
+    return new Promise(resolve => setTimeout(resolve, 500));
+  };
+
+  const finishExport = () => {
+    document.body.removeAttribute('data-exporting');
+  };
 
   const exportAsPNG = async () => {
     if (!reportRef?.current) return;
@@ -12,20 +24,24 @@ export default function ExportButton({ reportRef }) {
     setExportType('png');
 
     try {
+      await prepareForExport();
+      
       const canvas = await html2canvas(reportRef.current, {
-        backgroundColor: '#0a0e1a',
-        scale: 2,
+        backgroundColor: '#ffffff',
+        scale: 3,
         useCORS: true,
         logging: false,
+        windowWidth: 1440,
       });
 
       const link = document.createElement('a');
-      link.download = `DataLens_Report_${new Date().toISOString().split('T')[0]}.png`;
-      link.href = canvas.toDataURL('image/png');
+      link.download = `DataLens_${cleanFileName}_${timestamp}.png`;
+      link.href = canvas.toDataURL('image/png', 1.0);
       link.click();
     } catch (err) {
       console.error('Error exporting PNG:', err);
     } finally {
+      finishExport();
       setExporting(false);
       setExportType(null);
     }
@@ -37,18 +53,20 @@ export default function ExportButton({ reportRef }) {
     setExportType('pdf');
 
     try {
+      await prepareForExport();
+
       const canvas = await html2canvas(reportRef.current, {
-        backgroundColor: '#0a0e1a',
-        scale: 2,
+        backgroundColor: '#ffffff',
+        scale: 2.5,
         useCORS: true,
         logging: false,
+        windowWidth: 1200,
       });
 
-      const imgData = canvas.toDataURL('image/png');
+      const imgData = canvas.toDataURL('image/jpeg', 0.95);
       const imgWidth = canvas.width;
       const imgHeight = canvas.height;
 
-      // A4 dimensions in points
       const pdfWidth = 595.28;
       const pdfHeight = (imgHeight * pdfWidth) / imgWidth;
 
@@ -58,11 +76,19 @@ export default function ExportButton({ reportRef }) {
         format: [pdfWidth, pdfHeight],
       });
 
-      pdf.addImage(imgData, 'PNG', 0, 0, pdfWidth, pdfHeight);
-      pdf.save(`DataLens_Report_${new Date().toISOString().split('T')[0]}.pdf`);
+      pdf.addImage(imgData, 'JPEG', 0, 0, pdfWidth, pdfHeight);
+      pdf.setProperties({
+        title: `Reporte DataLens - ${cleanFileName}`,
+        subject: 'Análisis de Datos CSV',
+        author: 'DataLens Tool',
+        creator: 'DataLens'
+      });
+
+      pdf.save(`DataLens_${cleanFileName}_${timestamp}.pdf`);
     } catch (err) {
       console.error('Error exporting PDF:', err);
     } finally {
+      finishExport();
       setExporting(false);
       setExportType(null);
     }
@@ -79,10 +105,10 @@ export default function ExportButton({ reportRef }) {
         {exporting && exportType === 'pdf' ? (
           <>
             <span className="spinner" style={{ width: 18, height: 18, borderWidth: 2 }} />
-            Generando PDF...
+            Generando Reporte Pro...
           </>
         ) : (
-          <>📄 Exportar PDF</>
+          <>📄 Exportar Reporte PDF</>
         )}
       </button>
 
@@ -95,10 +121,10 @@ export default function ExportButton({ reportRef }) {
         {exporting && exportType === 'png' ? (
           <>
             <span className="spinner" style={{ width: 18, height: 18, borderWidth: 2 }} />
-            Capturando...
+            Capturando Imagen HD...
           </>
         ) : (
-          <>🖼️ Exportar Imagen</>
+          <>🖼️ Guardar como Imagen</>
         )}
       </button>
     </div>

@@ -967,6 +967,97 @@ body {
   transform: none !important;
 }
 
+/* ---- Export Styles ---- */
+[data-exporting="true"] .app-container::before,
+[data-exporting="true"] .poly-landing::before,
+[data-exporting="true"] .poly-landing::after {
+  display: none !important;
+}
+
+[data-exporting="true"] body,
+[data-exporting="true"] .app-container,
+[data-exporting="true"] .poly-app {
+  background: #ffffff !important;
+  color: #1a1a1a !important;
+}
+
+[data-exporting="true"] .glass-card,
+[data-exporting="true"] .metadata-card,
+[data-exporting="true"] .column-card,
+[data-exporting="true"] .chart-card {
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+[data-exporting="true"] .dashboard-header {
+  margin-bottom: 2rem !important;
+}
+
+[data-exporting="true"] .new-file-btn,
+[data-exporting="true"] .export-section,
+[data-exporting="true"] footer {
+  display: none !important;
+}
+
+[data-exporting="true"] .dashboard {
+  padding: 0 !important;
+  gap: 1.5rem !important;
+}
+
+[data-exporting="true"] .app-header h1,
+[data-exporting="true"] .dashboard-header h2 {
+  background: none !important;
+  -webkit-text-fill-color: #4D33DE !important;
+  color: #4D33DE !important;
+}
+
+[data-exporting="true"] .text-primary,
+[data-exporting="true"] h1,
+[data-exporting="true"] h2,
+[data-exporting="true"] h3 {
+  color: #1a1a1a !important;
+}
+
+[data-exporting="true"] .text-secondary {
+  color: #4b5563 !important;
+}
+
+[data-exporting="true"] .data-table th {
+  background: #f8fafc !important;
+  color: #4D33DE !important;
+}
+
+[data-exporting="true"] .charts-grid,
+[data-exporting="true"] .column-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, 1fr) !important;
+  gap: 1.5rem !important;
+}
+
+[data-exporting="true"] .chart-card {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+[data-exporting="true"] .recharts-responsive-container {
+  min-height: 350px !important;
+}
+
+/* Ensure text doesn't wrap awkwardly */
+[data-exporting="true"] .column-name,
+[data-exporting="true"] .chart-title {
+  font-size: 1.1rem !important;
+  font-weight: 700 !important;
+}
+
+/* Force show some items that might be hidden or dim */
+[data-exporting="true"] .text-muted {
+  color: #6b7280 !important;
+  opacity: 1 !important;
+}
+
 /* ---- Animations ---- */
 @keyframes fadeInUp {
   from {
@@ -1159,52 +1250,48 @@ body {
 
 .poly-hero {
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
   width: 100%;
   max-width: 1200px;
   padding: 0 4rem;
-  margin-bottom: 4rem;
+  margin-bottom: 3rem;
   z-index: 1;
+  text-align: center;
 }
 
 .poly-hero-text h1 {
   font-family: var(--font-heading);
-  font-size: 4rem;
-  font-weight: 700;
+  font-size: 4.5rem;
+  font-weight: 800;
   color: #FFFFFF;
   line-height: 1.1;
-  max-width: 500px;
+  letter-spacing: -0.02em;
 }
 
-.poly-hero-subtext {
-  max-width: 350px;
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-}
-
-.poly-hero-subtext p {
-  color: rgba(255, 255, 255, 0.9);
-  font-size: 1rem;
-  line-height: 1.6;
-}
-
-.poly-start-btn {
-  align-self: flex-start;
-  background-color: transparent;
-  color: #FFFFFF;
-  padding: 0.5rem 2rem;
-  border: 1px solid #FFFFFF;
-  border-radius: var(--radius-sm);
-  font-size: 1rem;
-  font-weight: 500;
-  cursor: pointer;
-  transition: all var(--transition-fast);
-}
-
-.poly-start-btn:hover {
+.poly-main-btn {
   background-color: #FFFFFF;
   color: var(--accent-primary);
+  padding: 1.2rem 3.5rem;
+  border: none;
+  border-radius: var(--radius-full);
+  font-size: 1.25rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.poly-main-btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+  background-color: var(--bg-primary);
+}
+
+.poly-main-btn:active {
+  transform: translateY(-1px);
 }
 
 .poly-dashboard-mock {
